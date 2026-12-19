@@ -176,13 +176,8 @@ function parseCSV(text) {
 
 // Live Google Sheet sync — updates TABS, SECTIONS, DESCRIPTIONS, PRICES, STOCK & DELETIONS
 async function loadCatalogFromSheet(silent = false) {
-  const statusEl = document.getElementById("sheet-status");
-  if (!CFG.CATALOG_SHEET_CSV_URL) {
-    if (!silent) statusEl.textContent = "Paste your published Google Sheet CSV URL in js/config.js -> CATALOG_SHEET_CSV_URL.";
-    return;
-  }
+  if (!CFG.CATALOG_SHEET_CSV_URL) return;
   try {
-    statusEl.textContent = "Syncing live catalog from Google Sheet...";
     const sep = CFG.CATALOG_SHEET_CSV_URL.includes("?") ? "&" : "?";
     const res = await fetch(CFG.CATALOG_SHEET_CSV_URL + sep + "cb=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -195,7 +190,7 @@ async function loadCatalogFromSheet(silent = false) {
       if (!r || r.every(c => !c)) continue;
       const [tab, section, sku, name, price, mrp, badge, status, image, desc, isHamper, active] = r;
       if (!name) continue;
-      if (String(active || "YES").trim().toUpperCase() === "NO") continue; // Hide rows marked NO
+      if (String(active || "YES").trim().toUpperCase() === "NO") continue;
       parsed.push({
         tab: tab || "Keychains",
         section: section || "Items",
@@ -213,10 +208,8 @@ async function loadCatalogFromSheet(silent = false) {
 
     catalog = parsed;
     renderCatalog();
-    const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    statusEl.textContent = `Live Sheet synced at ${t} (${parsed.length} items). Deleted rows clear within ~1–5 min of Google's CSV cache.`;
   } catch (err) {
-    statusEl.textContent = "Could not load Google Sheet CSV. Check Publish to web settings in Google Sheets.";
+    console.warn("Could not load Google Sheet CSV:", err);
   }
 }
 
