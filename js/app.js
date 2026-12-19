@@ -361,6 +361,6 @@ function checkoutWhatsApp() {
   window.open(`https://wa.me/${CFG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 function orderBulkWhatsApp() {
-  const msg = "Hi *the.keychaincentre*! I'd like to inquire about *Bulk Orders*.";
+  const msg = "Hi *the.keychaincentre*! I'd like to inquire about *Orders*.";
   window.open(`https://wa.me/${CFG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 }
